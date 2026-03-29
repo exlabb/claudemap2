@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Carte interactive — Architecture & design au Japon" />
+  <title>Carte — Archibron</title>
+
+  <!-- ============================================================
+       DÉPENDANCES CDN — ne pas modifier sauf mise à jour de version
+       ============================================================ -->
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- MarkerCluster — base + styles par défaut (remplacés par notre CSS) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <!-- Google Fonts — Switzer (display) + DM Sans (corps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" />
+
+  <!-- Styles de l'application -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ============================================================
+         SIDEBAR — Recherche, filtres, liste des lieux
+         Pour modifier la largeur de la sidebar : var(--sidebar-width) dans styles.css
+         ============================================================ -->
+    <aside id="sidebar" role="complementary" aria-label="Panneau de navigation">
+
+      <!-- En-tête de la sidebar -->
+      <div id="sidebar-header">
+
+        <!-- Marque / titre de la carte -->
+        <div id="brand">
+          <span id="brand-name">Archibron</span>
+          <span id="brand-sep">·</span>
+          <span id="brand-sub">Tokyo</span>
+        </div>
+
+        <!-- Champ de recherche -->
+        <div id="search-wrapper" role="search">
+          <svg class="search-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="7.5" cy="7.5" r="5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M13 13l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Lieu, architecte, quartier…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Rechercher un lieu"
+          />
+          <button id="search-clear" aria-label="Effacer la recherche" hidden>
+            <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filtres par catégorie — générés par JavaScript (voir CATEGORIES dans app.js) -->
+        <div id="filter-bar" role="group" aria-label="Filtrer par catégorie">
+        </div>
+
+        <!-- Compteur de résultats -->
+        <div id="results-count" aria-live="polite" aria-atomic="true"></div>
+      </div>
+
+      <!-- Liste des lieux — générée par JavaScript -->
+      <ul id="list-container" role="list" aria-label="Liste des lieux">
+      </ul>
+
+    </aside>
+
+    <!-- ============================================================
+         ZONE CARTE
+         ============================================================ -->
+    <div id="map-container">
+
+      <!-- Bouton d'ouverture de la sidebar (mobile uniquement) -->
+      <button id="sidebar-toggle" aria-label="Ouvrir le panneau" aria-expanded="false">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Carte Leaflet -->
+      <div id="map" aria-label="Carte interactive des lieux"></div>
+
+      <!-- État vide : affiché si aucun lieu ne correspond aux filtres -->
+      <div id="empty-state" hidden role="status" aria-live="polite">
+        <div id="empty-state-inner">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M13 20h14M20 13v14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          </svg>
+          <p>Aucun lieu ne correspond<br/>à votre sélection.</p>
+          <button id="reset-filters" aria-label="Réinitialiser tous les filtres">
+            Tout afficher
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /map-container -->
+
+  </div><!-- /app -->
+
+  <!-- ============================================================
+       SCRIPTS CDN
+       ============================================================ -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <!-- Script principal de l'application -->
+  <script src="app.js"></script>
+
+</body>
+</html>
