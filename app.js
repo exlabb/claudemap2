@@ -80,13 +80,22 @@ const CONFIG = {
    variable CSS --cat-{id} dans styles.css.
    ============================================================ */
 const CATEGORIES = [
-  { id: 'architecture', label: 'Architecture', color: '#1c1b19' },
-  { id: 'interieurs',   label: 'Intérieurs',   color: '#4a4a7a' },
-  { id: 'musee',        label: 'Musée',         color: '#6e4a6e' },
-  { id: 'hotel',        label: 'Hôtel',         color: '#2f6b58' },
-  { id: 'cafe',         label: 'Café',          color: '#7a5520' },
-  { id: 'boutique',     label: 'Boutique',      color: '#5c3820' },
-  { id: 'monument',     label: 'Monument',      color: '#2a5070' },
+  // ── Chaque entrée correspond au champ "category" dans locations.json ──
+  // Pour ajouter une catégorie : ajoutez une ligne ici ET une variable
+  // CSS --cat-{id} dans styles.css avec la même couleur.
+  { id: 'musee',          label: 'Musée',          color: '#5c3d7a' },
+  { id: 'religieux',      label: 'Religieux',      color: '#8b4513' },
+  { id: 'traditionnel',   label: 'Traditionnel',   color: '#6b5b2e' },
+  { id: 'culture',        label: 'Culture',        color: '#1c5c6b' },
+  { id: 'sport',          label: 'Sport',          color: '#1a6b3a' },
+  { id: 'transport',      label: 'Transport',      color: '#2a4a7a' },
+  { id: 'civique',        label: 'Civique',        color: '#3d5a3d' },
+  { id: 'bibliotheque',   label: 'Bibliothèque',   color: '#4a3d6b' },
+  { id: 'site',           label: 'Site',           color: '#5a4a2a' },
+  { id: 'monument',       label: 'Monument',       color: '#1c1b19' },
+  { id: 'infrastructure', label: 'Infrastructure', color: '#4a4a4a' },
+  { id: 'boutique',       label: 'Boutique',       color: '#7a3d2a' },
+  { id: 'bureau',         label: 'Bureau',         color: '#2a5a5a' },
 ];
 
 
@@ -353,7 +362,6 @@ function buildPopupHTML(loc) {
            loading="lazy"
            onerror="this.closest('.popup-image-wrapper').style.display='none'"
          />
-         ${loc.featured ? '<span class="popup-featured-badge">À voir absolument</span>' : ''}
        </div>`
     : '';
 
@@ -365,18 +373,31 @@ function buildPopupHTML(loc) {
        </div>`
     : '';
 
-  /* Lien externe */
-  const linkBlock = loc.websiteUrl
-    ? `<a href="${escapeHtml(loc.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="popup-link">
-         Voir le site →
+  /* Liens : Google Maps + Instagram */
+  const gmapsLink = loc.googleMapsUrl
+    ? `<a href="${escapeHtml(loc.googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="popup-link popup-link--maps">
+         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5C5.515 1.5 3.5 3.515 3.5 6c0 3.375 4.5 8.5 4.5 8.5S12.5 9.375 12.5 6c0-2.485-2.015-4.5-4.5-4.5zm0 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" fill="currentColor"/></svg>
+         Voir sur Google Maps
        </a>`
+    : '';
+  const instaLink = loc.instagramUrl
+    ? `<a href="${escapeHtml(loc.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="popup-link popup-link--insta">
+         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="11.5" cy="4.5" r="0.75" fill="currentColor"/></svg>
+         Voir la vidéo
+       </a>`
+    : '';
+  const linkBlock = (gmapsLink || instaLink)
+    ? `<div class="popup-links">${gmapsLink}${instaLink}</div>`
     : '';
 
   return `
     <div class="popup-card" role="article" aria-label="${escapeHtml(loc.title)}">
       ${imageBlock}
       <div class="popup-body">
-        <span class="popup-category" style="color: ${catColor}">${escapeHtml(catLabel)}</span>
+        <div class="popup-header-row">
+          ${loc.day != null ? `<span class="popup-day-number">#${loc.day}</span>` : ''}
+          <span class="popup-category" style="color: ${catColor}">${escapeHtml(catLabel)}</span>
+        </div>
         <h3 class="popup-title">${escapeHtml(loc.title)}</h3>
         <p class="popup-description">${escapeHtml(loc.shortDescription)}</p>
         ${metaBlock}
@@ -399,11 +420,11 @@ function renderList(locations) {
     return;
   }
 
-  // Tri : featured d'abord, puis ordre alphabétique
+  // Tri par numéro de jour (ordre de la liste originale)
   const sorted = [...locations].sort((a, b) => {
-    if (a.featured && !b.featured) return -1;
-    if (!a.featured && b.featured) return 1;
-    return a.title.localeCompare(b.title, 'fr');
+    const da = a.day != null ? a.day : 9999;
+    const db = b.day != null ? b.day : 9999;
+    return da - db;
   });
 
   container.innerHTML = sorted
@@ -464,14 +485,15 @@ function buildListItemHTML(loc, index) {
         data-id="${escapeHtml(loc.id)}"
         role="listitem"
         tabindex="0"
-        aria-label="${escapeHtml(loc.title)}, ${escapeHtml(catLabel)}${loc.cityOrArea ? ', ' + escapeHtml(loc.cityOrArea) : ''}"
+        aria-label="${loc.day != null ? '#' + loc.day + ' — ' : ''}${escapeHtml(loc.title)}, ${escapeHtml(catLabel)}${loc.cityOrArea ? ', ' + escapeHtml(loc.cityOrArea) : ''}"
         style="animation-delay: ${delay}ms"
     >
       ${thumb}
       <div class="list-info">
-        <span class="list-category" style="color: ${catColor}">
-          ${escapeHtml(catLabel)}
-        </span>
+        <div class="list-top-row">
+          ${loc.day != null ? `<span class="list-day-number">#${loc.day}</span>` : ''}
+          <span class="list-category" style="color: ${catColor}">${escapeHtml(catLabel)}</span>
+        </div>
         <div class="list-title">${escapeHtml(loc.title)}</div>
         ${loc.cityOrArea ? `<span class="list-area">${escapeHtml(loc.cityOrArea)}</span>` : ''}
         ${metaText ? `<span class="list-meta">${escapeHtml(metaText)}</span>` : ''}

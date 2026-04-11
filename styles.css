@@ -76,14 +76,20 @@
   --t-base:    0.2s;
   --t-slow:    0.3s;
 
-  /* ── Category colors ── (utilisées aussi dans app.js via CATEGORIES) */
-  --cat-architecture: #1c1b19;
-  --cat-interieurs:   #4a4a7a;
-  --cat-musee:        #6e4a6e;
-  --cat-hotel:        #2f6b58;
-  --cat-cafe:         #7a5520;
-  --cat-boutique:     #5c3820;
-  --cat-monument:     #2a5070;
+  /* ── Category colors ── */
+  --cat-musee:          #5c3d7a;
+  --cat-religieux:      #8b4513;
+  --cat-traditionnel:   #6b5b2e;
+  --cat-culture:        #1c5c6b;
+  --cat-sport:          #1a6b3a;
+  --cat-transport:      #2a4a7a;
+  --cat-civique:        #3d5a3d;
+  --cat-bibliotheque:   #4a3d6b;
+  --cat-site:           #5a4a2a;
+  --cat-monument:       #1c1b19;
+  --cat-infrastructure: #4a4a4a;
+  --cat-boutique:       #7a3d2a;
+  --cat-bureau:         #2a5a5a;
 }
 
 /* ============================================================
@@ -408,6 +414,22 @@ html, body {
   margin-top: 1px;
 }
 
+/* ── List top row (numéro + catégorie) ── */
+.list-top-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.list-day-number {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
 /* ── List empty ── */
 .list-empty {
   padding: var(--sp-8) var(--sp-4);
@@ -504,13 +526,19 @@ html, body {
    CATEGORY COLORS — Couleurs des catégories
    Modifiez ici ET dans CATEGORIES dans app.js (champ color)
    ============================================================ */
-.marker-dot[data-category="architecture"] { background: var(--cat-architecture); }
-.marker-dot[data-category="interieurs"]   { background: var(--cat-interieurs); }
-.marker-dot[data-category="musee"]        { background: var(--cat-musee); }
-.marker-dot[data-category="hotel"]        { background: var(--cat-hotel); }
-.marker-dot[data-category="cafe"]         { background: var(--cat-cafe); }
-.marker-dot[data-category="boutique"]     { background: var(--cat-boutique); }
-.marker-dot[data-category="monument"]     { background: var(--cat-monument); }
+.marker-dot[data-category="musee"]          { background: var(--cat-musee); }
+.marker-dot[data-category="religieux"]      { background: var(--cat-religieux); }
+.marker-dot[data-category="traditionnel"]   { background: var(--cat-traditionnel); }
+.marker-dot[data-category="culture"]        { background: var(--cat-culture); }
+.marker-dot[data-category="sport"]          { background: var(--cat-sport); }
+.marker-dot[data-category="transport"]      { background: var(--cat-transport); }
+.marker-dot[data-category="civique"]        { background: var(--cat-civique); }
+.marker-dot[data-category="bibliotheque"]   { background: var(--cat-bibliotheque); }
+.marker-dot[data-category="site"]           { background: var(--cat-site); }
+.marker-dot[data-category="monument"]       { background: var(--cat-monument); }
+.marker-dot[data-category="infrastructure"] { background: var(--cat-infrastructure); }
+.marker-dot[data-category="boutique"]       { background: var(--cat-boutique); }
+.marker-dot[data-category="bureau"]         { background: var(--cat-bureau); }
 
 /* ============================================================
    CLUSTER — Regroupement de marqueurs
@@ -617,22 +645,6 @@ html, body {
 
 .popup-image:hover { transform: scale(1.03); }
 
-/* Featured badge */
-.popup-featured-badge {
-  position: absolute;
-  top: var(--sp-2);
-  left: var(--sp-2);
-  background: rgba(28,27,25,0.82);
-  color: white;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 7px;
-  border-radius: var(--r-pill);
-  backdrop-filter: blur(4px);
-}
-
 /* Body */
 .popup-body {
   padding: var(--sp-3) var(--sp-4) var(--sp-4);
@@ -686,10 +698,29 @@ html, body {
   border-left: 1px solid var(--border);
 }
 
+.popup-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup-day-number {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
 .popup-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: var(--text-xs);
   font-weight: 500;
   color: var(--ink-primary);
@@ -701,13 +732,26 @@ html, body {
     background var(--t-fast) var(--ease),
     border-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease);
-  align-self: flex-start;
-  margin-top: var(--sp-1);
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
+.popup-link svg { width: 13px; height: 13px; flex-shrink: 0; }
 .popup-link:hover {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
+  color: white;
+}
+
+.popup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+.popup-link--insta:hover {
+  background: #c13584;
+  border-color: #c13584;
   color: white;
 }
 
